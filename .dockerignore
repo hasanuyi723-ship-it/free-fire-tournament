@@ -1,0 +1,7 @@
+node_modules
+dist
+dev-dist
+data/*.json
+android-builder/build
+.git
+.env

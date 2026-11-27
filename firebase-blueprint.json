@@ -1,0 +1,782 @@
+{
+  "entities": {
+    "TournamentMatch": {
+      "title": "TournamentMatch",
+      "description": "Esports tournament match synced across devices in real time",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "modeId": {
+          "type": "string",
+          "enum": ["br", "cs", "lw"]
+        },
+        "subCategoryId": {
+          "type": "string",
+          "enum": [
+            "br-solo",
+            "br-duo",
+            "br-esports",
+            "cs-4v4",
+            "cs-1v1",
+            "cs-headshot",
+            "lw-1v1",
+            "lw-2v2",
+            "lw-1hp",
+            "lw-losetowin"
+          ]
+        },
+        "subCategoryLabel": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "scheduleLabel": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "startsAtMs": {
+          "type": "number"
+        },
+        "winPrize": {
+          "type": "number"
+        },
+        "perKill": {
+          "type": "number"
+        },
+        "entryFee": {
+          "type": "number"
+        },
+        "entryType": {
+          "type": "string",
+          "enum": ["Solo", "Duo", "Squad", "1v1", "2v2", "4v4"]
+        },
+        "map": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "pov": {
+          "type": "string",
+          "enum": ["TPP", "FPP"]
+        },
+        "device": {
+          "type": "string",
+          "enum": ["MOBILE", "PC", "ALL"]
+        },
+        "maxSlots": {
+          "type": "number"
+        },
+        "filledBaseCount": {
+          "type": "number"
+        },
+        "slots": {
+          "type": "array",
+          "description": "Registered match slots bounded by max 64 entries"
+        },
+        "roomId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "roomPass": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "roomVisibleBeforeMins": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["upcoming", "live", "completed"]
+        },
+        "prizeTiers": {
+          "type": "array"
+        },
+        "positionPrizes": {
+          "type": "array"
+        },
+        "prizePoolDetails": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "rules": {
+          "type": "array"
+        },
+        "results": {
+          "type": "array"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "modeId",
+        "subCategoryId",
+        "subCategoryLabel",
+        "title",
+        "scheduleLabel",
+        "startsAtMs",
+        "winPrize",
+        "perKill",
+        "entryFee",
+        "entryType",
+        "map",
+        "pov",
+        "maxSlots",
+        "filledBaseCount",
+        "slots",
+        "roomId",
+        "roomPass",
+        "roomVisibleBeforeMins",
+        "status",
+        "prizeTiers",
+        "rules",
+        "visibility",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Global tournament settings including WhatsApp support, deposit numbers, welcome notice, category rules, and video URLs",
+      "type": "object",
+      "properties": {
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 24
+        },
+        "bkashNumber": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "nagadNumber": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "rocketNumber": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "welcomeNotice": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "videos": {
+          "type": "object",
+          "description": "Video guide URLs for addMoneyUrl, roomIdUrl, joinMatchUrl"
+        },
+        "categoryRules": {
+          "type": "object",
+          "description": "Per-category gameplay rules map"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "whatsappNumber",
+        "bkashNumber",
+        "nagadNumber",
+        "rocketNumber",
+        "welcomeNotice",
+        "videos",
+        "categoryRules",
+        "visibility",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player account profile and wallet balances (strictly owner and admin accessible)",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "taId": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "username": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "walletBalance": {
+          "type": "number"
+        },
+        "winningBalance": {
+          "type": "number"
+        },
+        "ffIgn": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "ffUid": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "totalKills": {
+          "type": "number"
+        },
+        "matchesPlayed": {
+          "type": "number"
+        },
+        "totalWon": {
+          "type": "number"
+        },
+        "dailyWithdrawUsed": {
+          "type": "number"
+        },
+        "banned": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "taId",
+        "username",
+        "email",
+        "phone",
+        "walletBalance",
+        "winningBalance",
+        "ffIgn",
+        "ffUid",
+        "totalKills",
+        "matchesPlayed",
+        "totalWon",
+        "dailyWithdrawUsed",
+        "banned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WalletRequest": {
+      "title": "WalletRequest",
+      "description": "Wallet deposit, withdraw, refund, or prize transaction record",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "type": {
+          "type": "string",
+          "enum": ["deposit", "withdraw", "entry_fee", "winning", "transfer", "refund"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "method": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "accountNumber": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "trxId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Completed", "Pending", "Rejected"]
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "userTaId": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "userId",
+        "type",
+        "amount",
+        "note",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted admin role assignment document",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "PaymentRequest": {
+      "title": "PaymentRequest",
+      "description": "Player bKash/Nagad deposit payment request tracked through server-side verification",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "userTaId": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "method": {
+          "type": "string",
+          "enum": ["bKash", "Nagad"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "trxId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9]{5,32}$"
+        },
+        "senderNumber": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Verified", "Rejected"]
+        },
+        "smsMatched": {
+          "type": "boolean"
+        },
+        "smsLogId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "matchedSmsAmount": {
+          "type": "number"
+        },
+        "smsAmountMismatch": {
+          "type": "boolean"
+        },
+        "verifiedVia": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "reviewNote": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "userId",
+        "username",
+        "userTaId",
+        "method",
+        "amount",
+        "trxId",
+        "status",
+        "smsMatched",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TrxRegistry": {
+      "title": "TrxRegistry",
+      "description": "Immutable unique Transaction ID registry preventing duplicate TrxID usage",
+      "type": "object",
+      "properties": {
+        "trxId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9]{5,32}$"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "method": {
+          "type": "string",
+          "enum": ["bKash", "Nagad"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["trxId", "requestId", "ownerUid", "method", "createdAt"]
+    },
+    "SmsLog": {
+      "title": "SmsLog",
+      "description": "Sanitized bKash/Nagad incoming SMS forwarder log (strictly excluding PIN/OTP/Password, admin-only)",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["bKash", "Nagad"]
+        },
+        "trxId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9]{5,32}$"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "maskedSender": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "sanitizedSummary": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "matchStatus": {
+          "type": "string",
+          "enum": ["Unmatched", "Matched", "Verified", "AmountMismatch", "Duplicate"]
+        },
+        "matchedRequestId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "receivedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "provider",
+        "trxId",
+        "amount",
+        "maskedSender",
+        "sanitizedSummary",
+        "matchStatus",
+        "receivedAt",
+        "createdAt"
+      ]
+    },
+    "DuplicateAlert": {
+      "title": "DuplicateAlert",
+      "description": "Admin-only alert when a duplicate Transaction ID or duplicate SMS is detected",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["duplicate_player_request", "duplicate_sms"]
+        },
+        "provider": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "trxId": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "amount": {
+          "type": "number"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "userTaId": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "type", "provider", "trxId", "amount", "message", "createdAt"]
+    },
+    "AdminSmsConfig": {
+      "title": "AdminSmsConfig",
+      "description": "Admin-only non-secret SMS forwarder metadata synced across admin devices",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "connectionStatus": {
+          "type": "string",
+          "enum": ["Connected", "Disconnected", "Error"]
+        },
+        "verificationMode": {
+          "type": "string",
+          "enum": ["demo", "official_api"]
+        },
+        "bkashFilterEnabled": {
+          "type": "boolean"
+        },
+        "nagadFilterEnabled": {
+          "type": "boolean"
+        },
+        "lastConnectedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lastSmsAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lastError": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "connectionStatus",
+        "verificationMode",
+        "bkashFilterEnabled",
+        "nagadFilterEnabled",
+        "updatedBy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/matches/{matchId}": {
+      "schema": {
+        "$ref": "#/entities/TournamentMatch"
+      },
+      "description": "Tournament matches synced in real time to all connected clients"
+    },
+    "/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/AdminSettings"
+      },
+      "description": "Global tournament admin configuration (document 'global')"
+    },
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private player profiles containing PII and wallet balances"
+    },
+    "/walletRequests/{requestId}": {
+      "schema": {
+        "$ref": "#/entities/WalletRequest"
+      },
+      "description": "Player wallet transactions and pending deposit/withdrawal requests"
+    },
+    "/admins/{uid}": {
+      "schema": {
+        "$ref": "#/entities/AdminRole"
+      },
+      "description": "Admin authorization documents"
+    },
+    "/paymentRequests/{requestId}": {
+      "schema": {
+        "$ref": "#/entities/PaymentRequest"
+      },
+      "description": "Player bKash/Nagad deposit requests verified by backend + admin"
+    },
+    "/trxRegistry/{trxId}": {
+      "schema": {
+        "$ref": "#/entities/TrxRegistry"
+      },
+      "description": "Unique Transaction ID lock documents preventing TrxID reuse"
+    },
+    "/smsLogs/{smsId}": {
+      "schema": {
+        "$ref": "#/entities/SmsLog"
+      },
+      "description": "Admin-only sanitized bKash/Nagad SMS webhook logs"
+    },
+    "/duplicateAlerts/{alertId}": {
+      "schema": {
+        "$ref": "#/entities/DuplicateAlert"
+      },
+      "description": "Admin-only duplicate transaction and duplicate SMS alerts"
+    },
+    "/adminConfig/{configId}": {
+      "schema": {
+        "$ref": "#/entities/AdminSmsConfig"
+      },
+      "description": "Admin-only SMS forwarder connection metadata (no webhook secrets stored in Firestore)"
+    }
+  }
+}
